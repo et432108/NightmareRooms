@@ -1,0 +1,7 @@
+The sight-ray concern is addressed: `eye` → `aim` with layer 1 only, player collider excluded. Hiding in the wardrobe (opaque, layer 1) will correctly block the ray.
+
+**One concrete defect:** `direction.Length()` is called twice with no caching. More importantly, the FOV check uses `-GlobalBasis.Z` (local forward), but `direction` is not yet normalized at that point — the dot product is taken against `direction.Normalized()`, which is correct, but `-GlobalBasis.Z` must itself be unit-length. `GlobalBasis.Z` is unit-length only if the node has uniform scale; non-uniform scale (e.g. squash/stretch on the Body) would make the dot threshold unreliable.
+
+**One logic defect:** the FOV bypass `Brain.State != HuntState.Chase` lets the NPC see the player from *any angle* while chasing. If the player gets behind the NPC and the NPC never turns, it still "sees" them. Intentional or not, worth confirming.
+
+Everything else — range guard, near-zero guard, ray direction, layer mask — is correct.

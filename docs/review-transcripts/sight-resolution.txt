@@ -1,0 +1,17 @@
+**Verdict: Both concerns are resolved in principle, with one concrete caveat remaining.**
+
+---
+
+**Concern 1 — Chase bypass (creature always "saw" player while chasing)**
+Resolved. Removing the chase-state bypass means the cone check gates visibility uniformly. The 180-degree rotation integration test directly validates this.
+
+**Concern 2 — Raycast origin/mask correctness**
+Resolved in the common case. Head eye position + torso target + wall/prop/closed-door mask is the right setup. Opaque wardrobe blocking confirms the mask is actually filtering correctly at runtime, not just in theory.
+
+---
+
+**One concrete remaining caveat:**
+
+The `.08f` dot threshold (~85.4° half-angle) is wide. Combined with `direction/range` (an unnormalized vector when `range != 1`), the effective cone angle varies with distance unless you're normalizing before the dot. Double-check that `direction` here is the unit vector to the player, not the raw offset — if it's the raw offset divided by range, the magnitude won't be 1 and the `.08f` threshold won't mean what you think at non-unit distances. If `direction` is already normalized before the divide, ignore this.
+
+Everything else is structurally sound.

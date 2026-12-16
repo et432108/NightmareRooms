@@ -1,0 +1,30 @@
+Two actionable bugs:
+
+**1. LoopEnd is one frame past the end of data**
+
+```csharp
+stream.LoopEnd = (int)Math.Round(stream.GetLength() * stream.MixRate);
+```
+
+`GetLength() * MixRate` equals the total frame count; the last valid frame index is `totalSamples - 1`. Setting `LoopEnd` to `totalSamples` points one frame beyond the buffer. Godot clamps this internally on some builds but it can produce a click or silence at the loop boundary. Fix:
+
+```csharp
+stream.LoopEnd = (int)Math.Round(stream.GetLength() * stream.MixRate) - 1;
+```
+
+**2. `SetPaused` does not pause `preview`**
+
+`preview` is an `AudioStreamPlayer` used by `TestSound`. If `SetPaused(true)` is called while `preview` is playing (e.g. the player opens settings mid-test), it keeps playing through the paused state. Add:
+
+```csharp
+public void SetPaused(bool paused) {
+    if (!enabled) return;
+    drone.StreamPaused = paused;
+    music.StreamPaused = paused;
+    preview.StreamPaused = paused;   // add this
+    foreach (var v in voices) v.StreamPaused = paused;
+}
+```
+
+No other playback, lifecycle, or mute/loop bugs found.
+

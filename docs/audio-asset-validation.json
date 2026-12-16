@@ -1,0 +1,76 @@
+[
+  {
+    "file": "crawler-breath.wav",
+    "seconds": 1.6,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "crawler-scrape.wav",
+    "seconds": 0.8,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "door-close.wav",
+    "seconds": 0.6,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "door-open.wav",
+    "seconds": 1.25,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "encounter.wav",
+    "seconds": 2.4,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "flashlight-click.wav",
+    "seconds": 0.13,
+    "channels": 1,
+    "peak_dbfs": -6.38
+  },
+  {
+    "file": "footstep-1.wav",
+    "seconds": 0.3,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "footstep-2.wav",
+    "seconds": 0.325,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "footstep-3.wav",
+    "seconds": 0.35,
+    "channels": 1,
+    "peak_dbfs": -3.74
+  },
+  {
+    "file": "house-knock.wav",
+    "seconds": 1.2,
+    "channels": 1,
+    "peak_dbfs": -5.19
+  },
+  {
+    "file": "room-tone.wav",
+    "seconds": 12.0,
+    "channels": 1,
+    "peak_dbfs": -9.12,
+    "loop_endpoint_delta": 0.005279541015625
+  },
+  {
+    "file": "the-house-remembers.wav",
+    "seconds": 48.0,
+    "channels": 2,
+    "peak_dbfs": -4.73,
+    "loop_endpoint_delta": 0.010009765625
+  }
+]

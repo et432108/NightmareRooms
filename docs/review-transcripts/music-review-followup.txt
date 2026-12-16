@@ -1,0 +1,2 @@
+Yes, I withdraw finding 2. If TEST SOUND is explicitly required to work while paused, routing it unpaused on the Effects bus at master volume is correct by design, not a bug. The distinction between preview (unpaused) and world players (paused) is intentional. The CoreAudio tests validating this behavior confirm it works as specified. Finding 2 was based on an assumed symmetry that doesn't apply here.
+

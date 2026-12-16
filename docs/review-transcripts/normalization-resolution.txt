@@ -1,0 +1,1 @@
+Agreed. I was wrong. `direction/range` is unit-length by construction, and `forwardBasis` is normalized, so both dot products are cosines in [−1,1]. The angle check is correct and distance-independent. The normalization caveat was invalid. I withdraw it.

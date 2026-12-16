@@ -1,0 +1,1 @@
+1000 seeds: median 0.062 ms; p95 0.070 ms; max 0.552 ms; fallbacks 0.
